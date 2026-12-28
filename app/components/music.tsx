@@ -3,7 +3,19 @@
 // synchronously inside the cover tap, which satisfies the user-gesture rule
 // on iOS Safari, Android Chrome and the WhatsApp in-app browser.
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { Icon } from "./ornaments";
+
+const Speaker = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fillOpacity=".25" />
+    <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />
+  </svg>
+);
+const Muted = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fillOpacity=".25" />
+    <path d="M16 9.5l5 5M21 9.5l-5 5" />
+  </svg>
+);
 
 type Music = { available: boolean; playing: boolean; start: () => void; toggle: () => void };
 const Ctx = createContext<Music>({ available: false, playing: false, start() {}, toggle() {} });
@@ -82,7 +94,7 @@ export function MusicToggle() {
       aria-label={playing ? "Pause music" : "Play music"}
       aria-pressed={playing}
     >
-      {playing ? <Icon.speaker /> : <Icon.muted />}
+      {playing ? <Speaker /> : <Muted />}
       <span className="music-bars" aria-hidden="true">
         <i />
         <i />

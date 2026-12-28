@@ -1,0 +1,681 @@
+/* ───────── Mameru reel ───────── */
+:root {
+  --w: min(100vw, 480px);
+  --u: calc(var(--w) / 100);
+  --maroon: #86192b;
+  --green: #2e5131;
+  --ink: #4b3a34;
+  --cream: #f8f2e6;
+  --f-script: "Great Vibes", "Snell Roundhand", cursive;
+  --f-sans: "Nunito", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --f-gu: "Noto Sans Gujarati", "Gujarati Sangam MN", sans-serif;
+  --f-deva: "Amita", "Kohinoor Devanagari", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: #e8dfcf;
+  scroll-snap-type: y mandatory;
+}
+
+html.is-sealed,
+html.is-sealed body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 16px/1.4 var(--f-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.reel {
+  position: relative;
+  width: var(--w);
+  margin: 0 auto;
+  background: var(--cream);
+  box-shadow: 0 0 60px rgba(60, 40, 20, 0.18);
+}
+
+/* ───────── Scenes ───────── */
+.scene {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  isolation: isolate;
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(120% 55% at 50% 105%, rgba(247, 207, 178, 0.85), transparent 62%),
+    radial-gradient(70% 40% at 12% 8%, rgba(226, 232, 206, 0.7), transparent 70%),
+    radial-gradient(60% 35% at 90% 34%, rgba(252, 236, 214, 0.8), transparent 70%),
+    radial-gradient(90% 40% at 30% 55%, rgba(255, 248, 236, 0.9), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--cream);
+}
+
+.vines {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.vines .strand {
+  animation: strand 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes strand {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* Chhatri garden as a right-hand vignette, like the reel's foot. */
+.foot {
+  position: absolute;
+  z-index: -1;
+  right: -12%;
+  bottom: -3%;
+  width: min(84%, 43svh);
+  aspect-ratio: 1080 / 980;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%), linear-gradient(transparent 0%, #000 34%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 34%), linear-gradient(transparent 0%, #000 34%);
+  mask-composite: intersect;
+}
+
+.foot img {
+  object-fit: cover;
+  filter: saturate(0.82) brightness(1.05);
+}
+
+.txt {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--u) * 6);
+  right: calc(var(--u) * 6);
+  text-align: center;
+}
+
+.txt p,
+.txt h1,
+.txt h2 {
+  margin: 0;
+}
+
+/* ───────── Type ───────── */
+.body {
+  font: 400 min(calc(var(--u) * 4.5), 2.5svh) / 1.3 var(--f-sans);
+  color: var(--ink);
+}
+
+.body .reveal,
+.shloka .reveal,
+.family .reveal,
+html.js .body .reveal,
+html.js .shloka .reveal,
+html.js .family .reveal {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.green-bold {
+  font: 800 min(calc(var(--u) * 5.5), 3svh) / 1.3 var(--f-sans);
+  color: var(--green);
+}
+
+.gu {
+  font: 400 min(calc(var(--u) * 5), 2.8svh) / 1.4 var(--f-gu);
+  color: #5a2c2c;
+}
+
+.script-title {
+  font: 400 min(calc(var(--u) * 11.5), 6.2svh) / 1.15 var(--f-script);
+  color: var(--maroon);
+}
+
+.script-title.green {
+  font-size: min(calc(var(--u) * 9.6), 5.2svh);
+  white-space: nowrap;
+  color: var(--green);
+}
+
+.divider {
+  width: calc(var(--u) * 52);
+  height: auto;
+  margin: calc(var(--u) * 2.4) auto;
+  color: var(--maroon);
+}
+
+/* ───────── Scene 1 · Shree Ganesh ───────── */
+.medallion {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 11.5%;
+  width: min(calc(var(--u) * 58), 31svh);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+
+.mantra {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  animation: spin 60s linear infinite reverse;
+}
+
+.mandala-wrap {
+  position: absolute;
+  inset: 0;
+  transform: scale(0.5);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mandala {
+  width: 100%;
+  height: 100%;
+  animation: spin 40s linear infinite;
+  filter: drop-shadow(0 4px 10px rgba(150, 60, 20, 0.25));
+}
+
+.s-prayer.is-active .mandala-wrap {
+  transform: scale(1);
+}
+
+.ganesha {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px #f6c84c, 0 0 0 5px #b5741c, 0 6px 18px rgba(90, 40, 10, 0.35);
+}
+
+.ganesha img {
+  object-fit: cover;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.prayer-txt {
+  top: 45%;
+}
+
+.salutation {
+  font: 700 min(calc(var(--u) * 5.6), 3.1svh) / 1.3 var(--f-deva);
+  color: var(--maroon);
+}
+
+.shloka {
+  margin-top: calc(var(--u) * 3) !important;
+  font: 700 min(calc(var(--u) * 5.3), 2.95svh) / 1.45 var(--f-deva);
+  color: var(--maroon);
+}
+
+.palace {
+  position: absolute;
+  z-index: -1;
+  left: -25%;
+  width: 150%;
+  bottom: 0;
+  aspect-ratio: 1100 / 470;
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 42%);
+  mask-image: linear-gradient(transparent 0%, #000 42%);
+}
+
+.palace img {
+  object-fit: cover;
+  filter: sepia(0.38) saturate(0.62) hue-rotate(-16deg) brightness(1.1) contrast(0.9);
+}
+
+.open-btn {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(var(--u) * 9 + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 26px 9px;
+  border: 1px solid rgba(134, 25, 43, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.92);
+  box-shadow: 0 8px 22px rgba(120, 60, 30, 0.22);
+  font: 700 15px/1.1 var(--f-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  animation: breathe 2.2s ease-in-out infinite;
+}
+
+.open-btn small {
+  font: 400 13px/1.2 var(--f-gu);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #6a3a32;
+}
+
+@keyframes breathe {
+  50% {
+    box-shadow: 0 8px 22px rgba(120, 60, 30, 0.22), 0 0 0 8px rgba(134, 25, 43, 0.08);
+  }
+}
+
+/* ───────── Scene 2 · welcome ───────── */
+.wreath {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 15%;
+  width: min(calc(var(--u) * 70), 38svh);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+
+.wreath-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.family {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding-bottom: 7%;
+  font: 400 min(calc(var(--u) * 12.5), 6.8svh) / 1.02 var(--f-script);
+  color: var(--maroon);
+}
+
+.welcome-txt {
+  top: 57%;
+}
+
+/* ───────── Scene 3 · solicit ───────── */
+.solicit-txt {
+  top: 25%;
+}
+
+.occasion {
+  margin-top: calc(var(--u) * 1.2) !important;
+  font: 800 min(calc(var(--u) * 5.2), 2.9svh) / 1.3 var(--f-sans);
+  color: var(--maroon);
+}
+
+.name {
+  margin: calc(var(--u) * 2.5) 0 calc(var(--u) * 3) !important;
+  font: 400 min(calc(var(--u) * 15), 8svh) / 1 var(--f-script);
+  color: var(--maroon);
+}
+
+.parents {
+  font-size: min(calc(var(--u) * 5), 2.8svh);
+  line-height: 1.35;
+}
+
+/* ───────── Scene 4 · ceremony ───────── */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(80% 30% at 50% 58%, rgba(255, 236, 214, 0.9), transparent 70%),
+    linear-gradient(#c9d6e4 0%, #e6e3e0 32%, #f5e3cf 60%, #f2d3b6 100%);
+}
+
+.canopy {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+.canopy .bulb {
+  filter: drop-shadow(0 0 3px #ffd56a);
+  animation: twinkle 2.2s ease-in-out infinite;
+}
+
+.canopy .flame {
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+
+.canopy .chandelier,
+.stage .chandelier {
+  transform-box: fill-box;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.birds {
+  position: absolute;
+  z-index: 0;
+  top: 27%;
+  left: -20%;
+  width: calc(var(--u) * 16);
+  opacity: 0;
+}
+
+.s-ceremony.is-active .birds {
+  animation: fly 9s linear 0.6s forwards;
+}
+
+.birds .wing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flap 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  8% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--w) * 1.3), -8svh);
+  }
+}
+
+@keyframes flap {
+  to {
+    transform: scaleY(-0.6);
+  }
+}
+
+.ceremony-txt {
+  top: 19%;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 2.6);
+  margin: calc(var(--u) * 1) 0 0 !important;
+  color: var(--maroon);
+}
+
+.date b {
+  font: 800 min(calc(var(--u) * 5.2), 2.9svh) / 1 var(--f-sans);
+}
+
+.date .day {
+  font: 300 min(calc(var(--u) * 14), 7.6svh) / 1 var(--f-sans);
+  letter-spacing: 0.04em;
+}
+
+.date.tba {
+  font: 700 min(calc(var(--u) * 5), 2.8svh) / 1.4 var(--f-sans);
+}
+
+.venue-label {
+  font-weight: 600;
+}
+
+.venue {
+  margin-top: 2px !important;
+}
+
+.stage {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+}
+
+.stage svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ───────── Scene 5 · closing ───────── */
+.closing-txt {
+  top: 28%;
+}
+
+.compliments {
+  font: 600 min(calc(var(--u) * 5.4), 3svh) / 1.3 var(--f-sans);
+  color: var(--green);
+}
+
+.hosts {
+  margin-top: calc(var(--u) * 4) !important;
+  font-size: min(calc(var(--u) * 4.3), 2.4svh);
+}
+
+/* ───────── Build-in animations (only with JS) ───────── */
+html.js .reveal {
+  display: inline-block;
+  clip-path: inset(-15% 100% -15% 0);
+}
+
+html.js .is-active .reveal {
+  animation: wipe 1.1s cubic-bezier(0.45, 0, 0.3, 1) var(--d, 0s) forwards;
+}
+
+html.js .is-active .reveal.slow {
+  animation-duration: 1.8s;
+}
+
+@keyframes wipe {
+  to {
+    clip-path: inset(-15% -4% -15% 0);
+  }
+}
+
+html.js .fx-fade {
+  opacity: 0;
+}
+
+html.js .is-active .fx-fade {
+  animation: fade 1s ease var(--d, 0s) forwards;
+}
+
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+html.js .s-prayer .fx-pop {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+html.js .s-prayer.is-active .fx-pop {
+  animation: pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) forwards;
+}
+
+@keyframes pop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html.js .fx-focus {
+  opacity: 0;
+  filter: blur(6px);
+}
+
+html.js .is-active .fx-focus {
+  animation: focus 1.4s ease var(--d, 0s) forwards;
+}
+
+@keyframes focus {
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+html.js .wreath-ring {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+html.js .is-active .wreath-ring {
+  animation: draw 1.4s ease-in-out forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+html.js .wreath-flowers {
+  opacity: 0;
+  transform-origin: 72% 72%;
+  transform: scale(0.85);
+}
+
+html.js .is-active .wreath-flowers {
+  animation: bloom 1.2s ease 0.6s forwards;
+}
+
+@keyframes bloom {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ───────── Controls ───────── */
+.music-toggle {
+  position: fixed;
+  z-index: 20;
+  right: max(14px, calc(50% - 240px + 14px));
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(134, 25, 43, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 250, 242, 0.88);
+  color: var(--maroon);
+  box-shadow: 0 4px 14px rgba(100, 50, 20, 0.2);
+}
+
+.music-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.music-toggle .music-bars {
+  display: none;
+}
+
+.swipe-hint {
+  position: fixed;
+  z-index: 15;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+.swipe-hint.show {
+  opacity: 0.55;
+}
+
+.swipe-hint i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--maroon);
+  border-bottom: 2px solid var(--maroon);
+  transform: rotate(-135deg);
+  animation: nudge 1.6s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(-5px) rotate(-135deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

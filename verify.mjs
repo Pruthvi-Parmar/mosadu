@@ -1,41 +1,32 @@
-// Static checks on the production build of the Mameru invitation.
+// Static checks on the production build of the Mameru reel.
 //   npm run build && node verify.mjs
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
 import assert from "node:assert/strict";
-import { mosal } from "./app/content.ts";
+import { hosts } from "./app/content.ts";
 
 const html = readFileSync(".next/server/app/index.html", "utf8");
 const has = (s) => assert.ok(html.includes(s), "missing: " + s);
-
 for (const s of [
-  "Mameru",
-  "Mameru Invitation",
-  "श्री गणेशाय नमः",
-  "वक्रतुण्ड महाकाय",
-  "the Mameru of",
-  "bhanej",
-  "With love from the Mosal",
-  "Hemantsinh Dipsinh Chauhan",
-  "Ritaben Hemantsinh Chauhan",
-  "Ashoksinh Ramsinh Parmar",
-  "Sheetalben Ashoksinh Parmar",
-  "Chandrakishor Bhavan",
-  "Sunday, 28 February 2027",
-  "og:image",
-  "og.jpg",
-])
-  has(s);
-// Mama & mami (from app/content.ts) appear on the page.
-for (const n of [mosal.mama, mosal.mami]) has(n);
+  "श्री गणेशाय नमः", "वक्रतुण्ड महाकाय",
+  "Hearty Welcomes You", "મોસાળું આમંત્રણ",
+  "We Solicit Your Gracious Presence", "Mosaalu", "of our Bhanej", "S/o Mrs Ritaben", "Hemantsinh Chauhan",
+  "Mameru Ceremony", "Awaiting Your Presence", "With Best Compliments",
+  "og:image", "og.jpg",
+]) has(s);
+for (const n of [...hosts.names, ...hosts.family]) has(n);
+assert.ok(/>Raj</.test(html), "Raj named");
 
-assert.ok(html.indexOf(">Raj<") < html.indexOf(">Hardi<"), "Raj first");
-assert.ok(!/gallery/i.test(html), "no gallery");
-// No phone numbers or the family residence on this invitation.
-for (const secret of ["94277", "87805", "919427707635", "Dholikuva", "/Users/prithvi"]) assert.ok(!html.includes(secret), "leaked: " + secret);
+// Only Raj: no bride, no bride's family. No numbers, no residence, nothing from the reference template.
+const banned = ["Hardi", "Parmar", "Ashoksinh", "Sheetalben", "Ranveri", "94277", "87805", "Dholikuva",
+  "digicaps", "digoape", "7009337494", "Virajsinh", "Devdhara", "Reshma", "Ramenrasinh", "Sumitraba", "/Users/prithvi"];
+const js = readdirSync(".next/static/chunks", { recursive: true }).filter((f) => String(f).endsWith(".js"))
+  .map((f) => readFileSync(path.join(".next/static/chunks", String(f)), "utf8")).join("\n");
+for (const b of banned) {
+  assert.ok(!html.includes(b), "page must not contain " + b);
+  assert.ok(!js.includes(b), "scripts must not contain " + b);
+}
 
-for (const f of ["hero-scene", "hero-toran", "garden", "pond", 4]) assert.ok(existsSync(`public/art/${f}.webp`), "missing art " + f);
-for (const f of ["gateway.webp", "doors.webp", "aperture.svg", "pathway.webp", "hero.webp", "lotus-border.svg"])
-  assert.ok(existsSync("public/" + f), "missing " + f);
+for (const f of ["palace", "chhatri", "ganesha"]) assert.ok(existsSync(`public/art/${f}.webp`), "missing art " + f);
 assert.ok(statSync("public/og.jpg").size < 300 * 1024, "og.jpg under 300 KB for WhatsApp");
-
-console.log("Verified the Mameru invitation: content, parents, mosal, privacy, artwork and preview image.");
+console.log("Verified the Mameru reel: all five scenes' text, only Raj named, privacy, artwork and preview image.");

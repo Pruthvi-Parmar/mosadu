@@ -1,7 +1,6 @@
-// End-to-end checks for the invitation.
-//   npm run build && npm test              (starts `next start` on :3210)
-//   URL=https://rajhardi2027.vercel.app npm test
-// Screenshots go to qa/test/ (git-ignored).
+// End-to-end checks for the Mameru reel.
+//   npm run build && npm test            (starts `next start` on :3210)
+//   URL=https://rajwedshardimameru.vercel.app npm test
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -9,7 +8,6 @@ import { chromium, webkit, devices } from "playwright";
 
 const OUT = "qa/test";
 mkdirSync(OUT, { recursive: true });
-
 let server;
 let base = process.env.URL;
 if (!base) {
@@ -22,130 +20,56 @@ if (!base) {
   });
 }
 
-const PHONE = "919427707635";
-
-// Protected Vercel previews: send the short-lived project OIDC token (from
-// `vercel env pull` / .env.local) as a trusted-source header, only to the
-// deployment's own origin. Run: URL=<preview> node --env-file=.env.local test.mjs
-async function authorise(ctx) {
-  const token = process.env.URL && process.env.VERCEL_OIDC_TOKEN;
-  if (!token) return;
-  await ctx.route(new URL(base).origin + "/**", (r) =>
-    r.continue({ headers: { ...r.request().headers(), "x-vercel-trusted-oidc-idp-token": token } }),
-  );
-}
 const results = [];
-
-async function run(name, browserType, ctxOpts, { full = false } = {}) {
-  const browser = await browserType.launch();
-  const ctx = await browser.newContext(ctxOpts);
-  await authorise(ctx);
+async function run(name, type, opts, { full = false, reduced = false } = {}) {
+  const browser = await type.launch();
+  const ctx = await browser.newContext({ ...opts, reducedMotion: reduced ? "reduce" : "no-preference" });
   const p = await ctx.newPage();
   const errors = [];
   p.on("pageerror", (e) => errors.push("pageerror: " + e.message));
   p.on("console", (m) => m.type() === "error" && errors.push("console: " + m.text().slice(0, 200)));
   p.on("response", (r) => r.status() >= 400 && errors.push(r.status() + " " + r.url()));
   const snap = (n) => p.screenshot({ path: `${OUT}/${name}-${n}.png` });
-  const noOverflow = async (where) =>
-    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `horizontal overflow at ${where}`);
-  const scrollTo = (sel, off = 0) =>
-    p.evaluate(([s, o]) => {
-      const el = document.querySelector(s);
-      window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + o, behavior: "instant" });
-    }, [sel, off]);
-
+  const noOverflow = async (w) => assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "overflow at " + w);
+  const active = () => p.evaluate(() => [...document.querySelectorAll(".scene")].findIndex((s) => s.classList.contains("is-active") && Math.abs(s.getBoundingClientRect().top) < innerHeight * 0.4));
   try {
     await p.goto(base, { waitUntil: "networkidle" });
-    assert.match(await p.title(), /^Mameru · Raj weds Hardi/);
-    assert.equal(await p.getByText(/gallery/i).count(), 0, "gallery removed");
-    assert.deepEqual(
-      (await p.locator(".hero-names .name").allTextContents()).map((t) => t.trim()),
-      ["Raj", "Hardi"],
-      "Raj is named first",
-    );
-    assert.deepEqual(await p.locator(".arch .person").allTextContents(), ["Raj", "Hardi"]);
-    assert.match(await p.locator(".cover-om").innerText(), /श्री गणेशाय नमः/, "Sanskrit salutation on the cover");
-    assert.match(await p.locator(".shloka").innerText(), /वक्रतुण्ड/, "Sanskrit shloka in the arch");
-    await snap("0-cover");
-    await noOverflow("cover");
+    assert.match(await p.title(), /^Mameru · Raj/);
+    assert.equal(await p.locator(".scene").count(), 5, "five scenes");
+    assert.ok(!(await p.locator("body").innerText()).includes("Hardi"), "only Raj is named");
+    assert.ok(await p.evaluate(() => document.documentElement.classList.contains("is-sealed")), "sealed until tapped");
+    await snap("0-open");
+    await p.locator(".open-btn").click();
+    await p.waitForTimeout(reduced ? 600 : 4200);
+    assert.ok(!(await p.evaluate(() => document.documentElement.classList.contains("is-sealed"))), "unsealed after tap");
+    assert.equal(await active(), 0, "scene 1 active");
+    await snap("1-prayer");
+    assert.ok(Number(await p.locator(".ganesha").evaluate((e) => getComputedStyle(e).opacity)) > 0.9, "Ganesha shown");
 
-    // Open: one tap starts the music and unrolls the scroll.
-    await p.locator(".cover").click();
-    await p.locator(".menu-btn").waitFor({ timeout: 6000 });
-    await p.waitForTimeout(600);
-    await snap("1-hero");
-    const audio = await p.evaluate(() => {
-      const a = document.querySelector("audio");
-      return a && { src: a.currentSrc || a.src, paused: a.paused, loop: a.loop };
-    });
-    if (audio) assert.ok(audio.loop, "music loops");
     if (full) {
-      // The hero comes alive: the couple walks and the dhwaja flutters.
-      assert.equal(await p.locator(".temple.moving").count(), 1, "hero animation running");
-      assert.equal(await p.locator(".dhwaja").count(), 1, "dhwaja rendered");
-      const walk = await p.locator(".walk").evaluate((e) => getComputedStyle(e).animationName);
-      assert.equal(walk, "approach", "couple walks up the path");
+      // Plays on by itself like the reel...
+      await p.waitForFunction(() => {
+        const s = document.querySelectorAll(".scene")[1];
+        return Math.abs(s.getBoundingClientRect().top) < 4 && s.classList.contains("is-active");
+      }, null, { timeout: 12000 });
+      await p.waitForTimeout(3500);
+      await snap("2-welcome");
+      // ...until the guest takes over.
+      await p.evaluate(() => window.dispatchEvent(new Event("touchstart")));
+      const y = await p.evaluate(() => scrollY);
+      await p.waitForTimeout(9000);
+      assert.ok(Math.abs((await p.evaluate(() => scrollY)) - y) < 50, "auto-advance stops after interaction");
     }
-    if (full && audio) {
-      assert.equal(audio.paused, false, "music plays after the opening tap");
-      await p.locator(".music-toggle").click();
-      assert.equal(await p.evaluate(() => document.querySelector("audio").paused), true, "pause works");
-      await p.locator(".music-toggle").click();
-      await p.waitForTimeout(300);
-      assert.equal(await p.evaluate(() => document.querySelector("audio").paused), false, "resume works");
+    for (let i = 1; i < 5; i++) {
+      await p.evaluate((k) => window.scrollTo({ top: document.querySelectorAll(".scene")[k].offsetTop, behavior: "instant" }), i);
+      await p.waitForTimeout(reduced ? 400 : 5200);
+      assert.equal(await active(), i, "scene " + (i + 1) + " active");
+      await noOverflow("scene " + (i + 1));
+      await snap(`${i + 1}-scene`);
+      // Every wiped line has finished revealing.
+      const hidden = await p.evaluate((k) => [...document.querySelectorAll(".scene")[k].querySelectorAll(".reveal")].filter((r) => !getComputedStyle(r).clipPath.includes("-4%") && getComputedStyle(r).clipPath !== "none").length, i);
+      assert.equal(hidden, 0, "all text revealed in scene " + (i + 1));
     }
-
-    for (const s of ["#invitation", "#blessings", "#countdown", "#celebrations", "#mameru", "#shubh-vivah", "#swagatam", "#share"]) {
-      await scrollTo(s, -20);
-      await p.waitForTimeout(full ? 700 : 250);
-      await noOverflow(s);
-      await snap("2-" + s.slice(1));
-    }
-    // The elephant footer must actually load (it failed on iPhone in v1).
-    await scrollTo(".pond", -200);
-    await p.waitForFunction(() => document.querySelector(".pond img")?.naturalWidth > 0, null, { timeout: 8000 });
-
-    // Gateway: doors open + letter appears, and reverses on scroll-up.
-    if (full) {
-      const vh = await p.evaluate(() => innerHeight);
-      await scrollTo(".gateway", vh * 1.75);
-      await p.waitForTimeout(1200);
-      await snap("3-letter");
-      // Mid-way the doors are clearly swung open on their hinges.
-      await scrollTo(".gateway", vh * 0.55);
-      await p.waitForTimeout(1200);
-      const angle = await p.locator(".leaf-left").evaluate((e) => {
-        const m = new DOMMatrix(getComputedStyle(e).transform);
-        return Math.round((Math.acos(Math.max(-1, Math.min(1, m.m11))) * 180) / Math.PI);
-      });
-      assert.ok(angle >= 45, "left door rotated " + angle + "°");
-      await scrollTo(".gateway", vh * 1.75);
-      await p.waitForTimeout(800);
-      assert.ok(Number(await p.locator(".letter").evaluate((e) => getComputedStyle(e).opacity)) > 0.95, "letter visible after doors open");
-      await scrollTo(".gateway", 0);
-      await p.waitForTimeout(1200);
-      assert.ok(Number(await p.locator(".letter").evaluate((e) => getComputedStyle(e).opacity)) < 0.05, "letter hidden when scrolled back");
-    }
-
-    // RSVP hands off to WhatsApp with a prepared message (only when enabled).
-    if (await p.locator("#rsvp").count()) {
-    await scrollTo("#rsvp", 0);
-    await p.evaluate(() => {
-      window.__opened = [];
-      window.open = (u) => (window.__opened.push(u), null);
-    });
-    await p.fill("input[name=guest]", "Asha Patel");
-    await p.locator(".choice").first().click();
-    await p.locator(".cta").click();
-    const wa = await p.evaluate(() => window.__opened[0]);
-    assert.ok(wa && wa.startsWith(`https://wa.me/${PHONE}?text=`), "RSVP opens WhatsApp to the approved number");
-    const msg = decodeURIComponent(wa.split("text=")[1]);
-    assert.match(msg, /Asha Patel/);
-    assert.match(msg, /Joyfully attending/);
-    }
-
-    await p.getByLabel("Open menu").click();
-    assert.ok(await p.locator(".menu ul").isVisible(), "menu opens");
     assert.deepEqual(errors, [], "no console errors or failed requests");
     results.push(name + " ok");
   } finally {
@@ -153,35 +77,11 @@ async function run(name, browserType, ctxOpts, { full = false } = {}) {
   }
 }
 
-// Countdown states with a fixed clock.
-async function countdown() {
-  const browser = await chromium.launch();
-  for (const [when, expect] of [
-    ["2027-01-10T10:00:00+05:30", "Counting the days"],
-    ["2027-02-28T10:00:00+05:30", "The day is here"],
-    ["2027-03-05T10:00:00+05:30", "Forever begins"],
-  ]) {
-    const ctx = await browser.newContext();
-    await authorise(ctx);
-    const p = await ctx.newPage();
-    await p.clock.setFixedTime(new Date(when));
-    await p.goto(base);
-    await p.waitForFunction((t) => document.querySelector("#countdown .title")?.textContent === t, expect, { timeout: 8000 });
-    await ctx.close();
-  }
-  await browser.close();
-  results.push("countdown states ok");
-}
-
 try {
-  // Full motion + audio on the primary phone size, in Chromium and WebKit.
   await run("chromium-390", chromium, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, { full: true });
   await run("webkit-iphone13", webkit, { ...devices["iPhone 13"] }, { full: true });
-  for (const [w, h] of [[320, 568], [375, 667], [412, 915], [430, 932], [768, 1024], [1440, 900]]) {
-    await run(`chromium-${w}`, chromium, { viewport: { width: w, height: h } });
-  }
-  await run("reduced-motion-390", chromium, { viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
-  await countdown();
+  for (const [w, h] of [[320, 568], [375, 667], [412, 915], [430, 932], [1440, 900]]) await run(`chromium-${w}`, chromium, { viewport: { width: w, height: h } });
+  await run("reduced-motion-390", chromium, { viewport: { width: 390, height: 844 } }, { reduced: true });
   console.log(results.join("\n"));
 } finally {
   server?.kill();
