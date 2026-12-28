@@ -223,6 +223,11 @@ function Body() {
               <Wipe d={2.9 + i * 0.3}>{l}</Wipe>
             </p>
           ))}
+          {mameru.map && (
+            <a className="map-link fx-fade" style={{ "--d": "3.4s" } as React.CSSProperties} href={mameru.map} target="_blank" rel="noopener noreferrer">
+              View location
+            </a>
+          )}
         </div>
         <div className="stage fx-focus" style={{ "--d": "1s" } as React.CSSProperties} aria-hidden="true">
           <Stage />
@@ -243,13 +248,17 @@ function Body() {
           <p className="compliments">
             <Wipe d={2}>{scenes.closing.compliments}</Wipe>
           </p>
-          <p className="body hosts">
-            {hosts.names.map((n, i) => (
-              <Wipe key={n} d={2.6 + i * 0.4}>
-                {n}
-              </Wipe>
+          <div className="hosts">
+            {hosts.groups.map((group, g) => (
+              <p key={group[0]} className="body host-group">
+                {group.map((n, i) => (
+                  <Wipe key={n} d={2.5 + (g * 2 + i) * 0.3}>
+                    {n}
+                  </Wipe>
+                ))}
+              </p>
             ))}
-          </p>
+          </div>
         </div>
         <Foot />
       </section>

@@ -14,11 +14,12 @@ for (const s of [
   "Mameru Ceremony", "Awaiting Your Presence", "With Best Compliments",
   "og:image", "og.jpg",
 ]) has(s);
-for (const n of [...hosts.names, ...hosts.family]) has(n);
+for (const n of [...hosts.groups.flat(), ...hosts.family]) has(n);
+for (const s of ["February", ">27<", "2027", "Saturday, 1:00 PM Onwards", "Our Residence", "Dholikuva", "maps.app.goo.gl/gLV7GiRNRJ6R3UZX7"]) has(s);
 assert.ok(/>Raj</.test(html), "Raj named");
 
 // Only Raj: no bride, no bride's family. No numbers, no residence, nothing from the reference template.
-const banned = ["Hardi", "Parmar", "Ashoksinh", "Sheetalben", "Ranveri", "94277", "87805", "Dholikuva",
+const banned = ["Hardi", "Parmar", "Ashoksinh", "Sheetalben", "Ranveri", "94277", "87805",
   "digicaps", "digoape", "7009337494", "Virajsinh", "Devdhara", "Reshma", "Ramenrasinh", "Sumitraba", "/Users/prithvi"];
 const js = readdirSync(".next/static/chunks", { recursive: true }).filter((f) => String(f).endsWith(".js"))
   .map((f) => readFileSync(path.join(".next/static/chunks", String(f)), "utf8")).join("\n");
@@ -26,6 +27,9 @@ for (const b of banned) {
   assert.ok(!html.includes(b), "page must not contain " + b);
   assert.ok(!js.includes(b), "scripts must not contain " + b);
 }
+
+// The song, when present, is wired into the page.
+if (existsSync("public/audio/song.mp3")) assert.ok(html.includes("/audio/song.mp3"), "song not wired into the page");
 
 for (const f of ["palace", "chhatri", "ganesha"]) assert.ok(existsSync(`public/art/${f}.webp`), "missing art " + f);
 assert.ok(statSync("public/og.jpg").size < 300 * 1024, "og.jpg under 300 KB for WhatsApp");

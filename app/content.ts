@@ -13,20 +13,28 @@ export const bhanej = {
   parents: ["S/o Mrs Ritaben &", "Hemantsinh Chauhan"],
 };
 
-/** The Mosal — the hosts. */
+/** The Mosal — the hosts, listed under "With Best Compliments" (scene 5). */
 export const hosts = {
   family: ["Chauhan", "Family"],
-  names: ["Shri. Digvijaysinh Prabhatsinh Chauhan", "Smt. Falguniben Digvijaysinh Chauhan"],
+  groups: [
+    // Dadaji & Dadiji
+    ["Shri. Prabhatsinh Mohansinh Chauhan", "Smt. Gulabben Prabhatsinh Chauhan"],
+    // Mama & Mami
+    ["Shri. Digvijaysinh Prabhatsinh Chauhan", "Smt. Falguniben Digvijaysinh Chauhan"],
+    // Maternal cousin
+    ["Rishi Digvijaysinh Chauhan"],
+  ],
 };
 
 /** The Mameru ceremony. Leave a value empty until it is confirmed. */
 export const mameru = {
-  month: "", // e.g. "February"
-  day: "", // e.g. "27"
-  year: "", // e.g. "2027"
-  dayTime: "", // e.g. "Saturday, 8:30 Am Onwards"
-  venue: "", // e.g. "Chandrakishor Bhavan"
-  address: [] as string[], // e.g. ["Rajput Samaj, Chapaldhara", "Ta. Vansda, Dist. Navsari"]
+  month: "February",
+  day: "27",
+  year: "2027",
+  dayTime: "Saturday, 1:00 PM Onwards",
+  venue: "Our Residence", // the mama's home
+  address: ["Dholikuva, Ta. Chikhli, Dist. Navsari"] as string[],
+  map: "https://maps.app.goo.gl/gLV7GiRNRJ6R3UZX7", // approximate pin from the family
 };
 
 export const TBA = "To be announced";
@@ -59,5 +67,5 @@ export const scenes = {
 
 export const meta = {
   title: "Mameru · Raj",
-  description: `The ${hosts.family[0]} family warmly invites you to the Mameru (Mosaalu) of our ${bhanej.relation} ${bhanej.name}.`,
+  description: `The ${hosts.family[0]} family warmly invites you to the Mameru (Mosaalu) of our ${bhanej.relation} ${bhanej.name} — ${mameru.dayTime.split(",")[0]}, ${mameru.day} ${mameru.month} ${mameru.year}, ${mameru.dayTime.split(", ")[1].replace(" Onwards", "")}, Dholikuva.`,
 };

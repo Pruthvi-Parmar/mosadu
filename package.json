@@ -10,7 +10,8 @@
     "verify": "node verify.mjs",
     "test": "node test.mjs",
     "art": "node scripts/build-art.mjs",
-    "og": "node scripts/build-og.mjs"
+    "og": "node scripts/build-og.mjs",
+    "audio": "sh scripts/prepare-audio.sh"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

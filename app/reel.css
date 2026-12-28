@@ -497,7 +497,7 @@ html.js .family .reveal {
 
 /* ───────── Scene 5 · closing ───────── */
 .closing-txt {
-  top: 28%;
+  top: 23%;
 }
 
 .compliments {
@@ -506,8 +506,30 @@ html.js .family .reveal {
 }
 
 .hosts {
-  margin-top: calc(var(--u) * 4) !important;
-  font-size: min(calc(var(--u) * 4.3), 2.4svh);
+  margin-top: calc(var(--u) * 4);
+}
+
+.host-group {
+  font-size: min(calc(var(--u) * 4.2), 2.35svh);
+  line-height: 1.35;
+}
+
+.host-group + .host-group {
+  margin-top: calc(var(--u) * 2.6) !important;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: calc(var(--u) * 2.4);
+  padding: 6px 16px;
+  border: 1px solid rgba(46, 81, 49, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.75);
+  font: 700 min(calc(var(--u) * 3.4), 1.9svh) / 1 var(--f-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--green);
 }
 
 /* ───────── Build-in animations (only with JS) ───────── */
