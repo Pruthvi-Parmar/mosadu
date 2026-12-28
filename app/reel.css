@@ -181,7 +181,7 @@ html.js .family .reveal {
 .divider {
   width: calc(var(--u) * 52);
   height: auto;
-  margin: calc(var(--u) * 2.4) auto;
+  margin: min(calc(var(--u) * 2.4), 1.4svh) auto;
   color: var(--maroon);
 }
 
@@ -447,8 +447,18 @@ html.js .family .reveal {
   }
 }
 
+.s-ceremony {
+  display: flex;
+  flex-direction: column;
+}
+
 .ceremony-txt {
-  top: 19%;
+  position: relative;
+  left: auto;
+  right: auto;
+  flex: none;
+  margin: 0 calc(var(--u) * 6);
+  padding-top: min(calc(var(--u) * 35), 18svh);
 }
 
 .date {
@@ -482,12 +492,11 @@ html.js .family .reveal {
 }
 
 .stage {
-  position: absolute;
+  position: relative;
   z-index: -1;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 40%;
+  flex: 1 1 0;
+  min-height: 26svh;
+  margin-top: min(calc(var(--u) * 4), 2.4svh);
 }
 
 .stage svg {
@@ -520,7 +529,7 @@ html.js .family .reveal {
 
 .map-link {
   display: inline-block;
-  margin-top: calc(var(--u) * 2.4);
+  margin-top: min(calc(var(--u) * 2.4), 1.4svh);
   padding: 6px 16px;
   border: 1px solid rgba(46, 81, 49, 0.45);
   border-radius: 999px;
@@ -663,13 +672,19 @@ html.js .is-active .wreath-flowers {
   left: 50%;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
   transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 250, 242, 0.7);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.6s;
 }
 
 .swipe-hint.show {
-  opacity: 0.55;
+  opacity: 0.8;
 }
 
 .swipe-hint i {
@@ -678,6 +693,7 @@ html.js .is-active .wreath-flowers {
   height: 12px;
   border-right: 2px solid var(--maroon);
   border-bottom: 2px solid var(--maroon);
+  margin-top: 5px;
   transform: rotate(-135deg);
   animation: nudge 1.6s ease-in-out infinite;
 }
