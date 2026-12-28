@@ -1,0 +1,176 @@
+/* ───────── Wedding celebrations ───────── */
+.celebrations {
+  position: relative;
+  padding: calc(var(--u) * 16) calc(var(--u) * 5) calc(var(--u) * 6);
+  background:
+    radial-gradient(90% 30% at 50% 0%, #fdf6ee, transparent),
+    var(--ivory);
+  text-align: center;
+}
+
+.ceremony {
+  position: relative;
+  margin: calc(var(--u) * 12) 0 calc(var(--u) * 16);
+}
+
+.ceremony:last-child {
+  margin-bottom: calc(var(--u) * 6);
+}
+
+.ceremony-art {
+  position: relative;
+  aspect-ratio: 300 / 306;
+  padding: calc(var(--u) * 2.4);
+  background: linear-gradient(160deg, #f7d3bf, #eab79c);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.ceremony-art-reveal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.ceremony-art-inner {
+  position: absolute;
+  inset: -5% 0;
+  will-change: transform;
+}
+
+.ceremony-art-inner img {
+  object-fit: cover;
+}
+
+.ceremony-panel {
+  position: relative;
+  z-index: 2;
+  margin: calc(var(--u) * -9) calc(var(--u) * 2) 0;
+}
+
+.ceremony-crown {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  height: auto;
+  margin: 0 auto calc(var(--u) * -3.4);
+  overflow: visible;
+}
+
+.panel-frame {
+  border: calc(var(--u) * 3.6) solid transparent;
+  border-image-slice: 32;
+  border-image-repeat: round;
+  background:
+    radial-gradient(120% 80% at 50% 20%, #23634c, #17493a 60%, #10392d),
+    #17493a;
+  box-shadow: 0 14px 34px rgba(16, 60, 44, 0.3);
+}
+
+.panel-inner {
+  padding: calc(var(--u) * 7) calc(var(--u) * 5) calc(var(--u) * 6);
+  border: 1px solid rgba(232, 184, 104, 0.55);
+  outline: 1px solid rgba(232, 184, 104, 0.25);
+  outline-offset: -6px;
+  color: #f8e6cf;
+}
+
+.panel-date {
+  margin: 0;
+  font: 400 calc(var(--u) * 6.2) / 1.2 var(--f-script);
+  color: var(--gold-bright);
+}
+
+.panel-title {
+  margin: calc(var(--u) * 1) 0 0;
+  font: 400 calc(var(--u) * 9) / 1.05 var(--f-display);
+  color: #fdeed8;
+}
+
+.panel-title span {
+  display: block;
+  margin-top: 4px;
+  font: italic 500 calc(var(--u) * 4.6) / 1.2 var(--f-serif);
+  color: #f3cf8c;
+}
+
+.panel-divider {
+  width: calc(var(--u) * 30);
+  margin: calc(var(--u) * 3.4) auto calc(var(--u) * 3);
+  color: var(--gold-bright);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 17) 1fr;
+  gap: calc(var(--u) * 3);
+  align-items: baseline;
+  padding: calc(var(--u) * 2.6) 0;
+  border-top: 1px solid rgba(241, 195, 116, 0.26);
+  text-align: left;
+}
+
+.row-label {
+  font: 600 calc(var(--u) * 2.25) / 1.6 var(--f-sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e5b36a;
+}
+
+.row-value {
+  font: 500 calc(var(--u) * 3.6) / 1.4 var(--f-sans);
+  color: #fff1de;
+}
+
+.row-value .line {
+  display: block;
+}
+
+.row-value .line + .line {
+  font-weight: 400;
+  font-size: 0.88em;
+  color: #f0d6bb;
+}
+
+.panel-about {
+  margin: 0;
+  padding-top: calc(var(--u) * 3.4);
+  border-top: 1px solid rgba(241, 195, 116, 0.26);
+  font: 400 calc(var(--u) * 3.4) / 1.5 var(--f-sans);
+  color: #f6dfc6;
+}
+
+.panel-names {
+  margin: calc(var(--u) * 2.4) 0 0;
+  font: italic 500 calc(var(--u) * 3.8) / 1.4 var(--f-serif);
+  color: #eebe72;
+}
+
+.panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--u) * 2) calc(var(--u) * 6);
+  margin-top: calc(var(--u) * 4);
+}
+
+.panel-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(246, 210, 141, 0.6);
+  font: 600 calc(var(--u) * 2.5) / 1.4 var(--f-sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #f6d28d;
+}
+
+.panel-links svg {
+  width: 1.3em;
+  height: 1.3em;
+}

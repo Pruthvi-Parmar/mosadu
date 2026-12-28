@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Social preview card (WhatsApp / iMessage / Facebook). Rendered to
+     public/og.jpg by scripts/build-og.mjs. Key content sits in the centre
+     630px so WhatsApp's square crop still shows the names. -->
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Tiro+Devanagari+Sanskrit&family=Pinyon+Script&family=Outfit:wght@500&family=Cormorant+Garamond:ital,wght@1,600&display=block" rel="stylesheet" />
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; background: #4a1420; font-family: "Gilda Display", serif; }
+  .scene { position: absolute; inset: 0; background: url(og-scene.jpg) center 4% / cover; }
+  .veil { position: absolute; inset: 0;
+    background: radial-gradient(46% 66% at 50% 42%, rgba(255, 232, 205, 0.9), rgba(255, 215, 180, 0.6) 55%, rgba(255, 195, 160, 0) 82%); }
+  .card { position: absolute; left: 50%; top: 58px; transform: translateX(-50%); text-align: center; color: #a9452f; width: 640px; }
+  .om { font: 400 24px/1.1 "Tiro Devanagari Sanskrit"; color: #9a3f2c; }
+  .kicker { margin-top: 14px; font: 500 15px/1 "Outfit"; letter-spacing: .34em; text-transform: uppercase; color: #8b5a44; }
+  .names { margin-top: 18px; font: 400 104px/0.95 "Gilda Display"; color: #a9452f; text-shadow: 0 2px 0 rgba(255,240,220,.7); }
+  .weds { font: 400 52px/1 "Pinyon Script"; color: #9a3f2c; margin: -4px 0 2px; }
+  .date { margin-top: 18px; font: italic 600 32px/1.2 "Cormorant Garamond"; color: #7a2a20; }
+  .place { margin-top: 8px; font: 500 15px/1 "Outfit"; letter-spacing: .3em; text-transform: uppercase; color: #8b5a44; }
+  .frame { position: absolute; inset: 14px; border: 2px solid rgba(214,166,84,.85); outline: 1px solid rgba(214,166,84,.6); outline-offset: -8px; pointer-events: none; }
+</style>
+</head>
+<body>
+  <div class="scene"></div>
+  <div class="veil"></div>
+  <div class="card">
+    <div class="om" lang="sa">॥ श्री गणेशाय नमः ॥</div>
+    <div class="kicker">Mameru Invitation</div>
+    <div class="names">Raj</div>
+    <div class="weds">weds</div>
+    <div class="names" style="margin-top:0">Hardi</div>
+    <div class="date">With love from the Mosal</div>
+    <div class="place">Shubh Vivah · 28 February 2027</div>
+  </div>
+  <div class="frame"></div>
+</body>
+</html>

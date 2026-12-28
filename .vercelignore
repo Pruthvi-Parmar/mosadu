@@ -1,0 +1,18 @@
+node_modules
+.next
+*.mp4
+*.pdf
+qa/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+
+/Mangal Rang From Ramayana.mp3
+
+.DS_Store
+.vercel/
+publish-local.sh
+
+.vercel.main-backup
+scripts/og-*.jpg
+docs/

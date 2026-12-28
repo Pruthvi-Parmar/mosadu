@@ -1,0 +1,23 @@
+node_modules
+.next
+*.mp4
+*.pdf
+qa/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+
+/Mangal Rang From Ramayana.mp3
+
+.DS_Store
+.vercel/
+publish-local.sh
+.vercel
+.vercel.main-backup/
+
+# generated
+scripts/og-*.jpg
+qa/
+
+# The song is added locally and deployed with the Vercel CLI; keep it out of the public repo.
+public/audio/

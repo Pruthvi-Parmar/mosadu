@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+<defs>
+<g id="lotus" stroke="#ab6731" stroke-width=".8">
+<path d="M0 0Q-17-1-21-15Q-4-15 0 0Q17-1 21-15Q4-15 0 0" fill="#d28a60"/>
+<path d="M0 0Q-15-5-12-21Q-1-18 0 0Q15-5 12-21Q1-18 0 0" fill="#efae81"/>
+<path d="M0 0Q-12-13 0-28Q12-13 0 0" fill="#f2c996"/>
+<path d="M0 0V-19M-16-3Q0 8 16-3"/>
+</g>
+<g id="vine">
+<path d="M4 0Q4 30 16 47C35 80 3 82 10 62Q13 56 17 61M13 44Q-3 76 9 112C23 159-4 160 6 211Q11 229 4 260" stroke="#b87b39"/>
+<path d="M11 37Q-2 31 1 17Q14 18 11 37M15 45Q8 33 21 20Q24 33 15 45M10 101Q9 85 24 81Q22 95 10 101M11 116Q-3 113 1 99Q10 101 11 116M10 151Q14 133 24 137Q26 146 10 151M7 160Q-6 145 2 137Q12 142 7 160M6 205Q14 193 19 200Q14 208 6 205M7 234Q7 217 23 216Q21 231 7 234" fill="#b29b59"/>
+<use href="#lotus" transform="translate(13 53) rotate(29) scale(.56)"/>
+<use href="#lotus" transform="translate(8 164) rotate(158) scale(.68)"/>
+<circle cx="14" cy="65" r="2" fill="#b34c30"/>
+</g>
+</defs>
+<use href="#vine"/><use href="#vine" transform="translate(400) scale(-1 1)"/>
+</svg>

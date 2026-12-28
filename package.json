@@ -1,0 +1,33 @@
+{
+  "name": "raj-weds-hardi-mameru",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint app",
+    "check": "tsc --noEmit",
+    "verify": "node verify.mjs",
+    "test": "node test.mjs",
+    "art": "node scripts/build-art.mjs",
+    "og": "node scripts/build-og.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "next": "16.0.10",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "25.0.1",
+    "@types/react": "19.2.7",
+    "eslint": "9.39.2",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.49.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

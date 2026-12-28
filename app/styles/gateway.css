@@ -1,0 +1,229 @@
+/* ───────── Temple gateway + invitation letter ───────── */
+.gateway {
+  position: relative;
+  background: #34101a;
+}
+
+.gate-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  max-height: 1100px;
+  overflow: hidden;
+  background: #410517;
+}
+
+/* Portrait temple gateway (open glowing doorway, steps, toran). Sized to the
+   column, allowed to stretch a little vertically, with burgundy fades. */
+.gate-scene {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100%, 72svh);
+  height: min(100%, calc(min(var(--w), 72svh) * 1.93));
+  transform-origin: 50% 56%;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(transparent, #000 1.6%, #000 95%, transparent);
+  mask-image: linear-gradient(transparent, #000 1.6%, #000 95%, transparent);
+}
+
+.gate-art {
+  object-fit: fill;
+}
+
+/* The doorway: masked to the painted opening so the leaves sit behind the
+   pillars and the hanging toran. */
+.gate-opening {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url(/aperture.svg) center / 100% 100% no-repeat;
+  mask: url(/aperture.svg) center / 100% 100% no-repeat;
+  perspective: 1100px;
+  perspective-origin: 50% 52%;
+}
+
+.leaf {
+  position: absolute;
+  top: 21%;
+  bottom: 15%;
+  width: 40%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+  box-shadow: inset 0 0 12px rgba(43, 9, 11, 0.75), 0 0 16px rgba(67, 26, 8, 0.6);
+}
+
+.leaf .leaf-art {
+  width: 200% !important;
+  max-width: none;
+  object-fit: fill;
+}
+
+.leaf-left {
+  left: 10.06%;
+  transform-origin: 0 50%;
+}
+
+.leaf-right {
+  right: 10.06%;
+  transform-origin: 100% 50%;
+}
+
+.leaf-right .leaf-art {
+  left: -100% !important;
+}
+
+.leaf-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(31, 9, 7, 0.8), rgba(53, 9, 19, 0.45) 65%, rgba(255, 225, 152, 0.3));
+  border-right: 3px solid #ffbe59;
+  pointer-events: none;
+}
+
+.leaf-right .leaf-shade {
+  transform: scaleX(-1);
+}
+
+.leaf-plate {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.12em 0.55em 0.2em;
+  border: 1px solid rgba(241, 195, 116, 0.8);
+  border-radius: 999px;
+  background: rgba(60, 10, 18, 0.78);
+  box-shadow: inset 0 0 0 2px rgba(60, 10, 18, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
+  font: 400 calc(var(--u) * 5.4) / 1 var(--f-display);
+  white-space: nowrap;
+  color: #f7d58e;
+  text-shadow: 0 1px 0 #6b3d10, 0 0 8px rgba(255, 210, 130, 0.35);
+}
+
+.gate-bloom {
+  position: absolute;
+  z-index: 3;
+  left: 8%;
+  right: 8%;
+  top: 22%;
+  bottom: 10%;
+  background: radial-gradient(closest-side, rgba(255, 240, 200, 0.9), rgba(255, 200, 120, 0.35) 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The letter that emerges from the sanctum */
+.letter {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * 0.86);
+  margin: 0;
+  translate: -50% -50%;
+  filter: drop-shadow(0 18px 28px rgba(28, 3, 9, 0.5));
+}
+
+.letter-cap {
+  display: block;
+  width: 100%;
+  height: calc(var(--w) * 0.86 * 46 / 300);
+}
+
+.letter-cap.flip {
+  transform: scaleY(-1);
+}
+
+.letter-body {
+  position: relative;
+  margin: -1px 0;
+  padding: 0 calc(var(--u) * 7) calc(var(--u) * 1);
+  background: #fdf5ea;
+  text-align: center;
+}
+
+.letter-body::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--w) * 0.86 * 10 / 300);
+  border-left: 1px solid #c99a55;
+  border-right: 1px solid #c99a55;
+  pointer-events: none;
+}
+
+.letter-star {
+  width: calc(var(--u) * 3.6);
+  margin: 0 auto calc(var(--u) * 1);
+  color: var(--gold);
+}
+
+.letter-eyebrow {
+  margin: 0;
+  font: 400 min(calc(var(--u) * 5.6), 3.2svh) / 1.2 var(--f-script);
+  color: var(--terracotta);
+}
+
+.letter-title {
+  margin: 0 0 calc(var(--u) * 3);
+  font: 400 min(calc(var(--u) * 8), 4.4svh) / 1.1 var(--f-display);
+  color: var(--terracotta);
+}
+
+.letter-p {
+  margin: 0;
+  font: 300 min(calc(var(--u) * 3.25), 1.85svh) / 1.6 var(--f-sans);
+  color: var(--ink);
+  text-align: left;
+}
+
+.letter-p.dropcap::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  font: 400 3.1em / 0.8 var(--f-display);
+  color: var(--terracotta);
+}
+
+.letter-divider {
+  width: calc(var(--u) * 26);
+  margin: calc(var(--u) * 3) auto;
+  color: var(--gold);
+}
+
+.letter-sign {
+  margin: calc(var(--u) * 4) 0 0;
+  font: 500 min(calc(var(--u) * 3), 1.75svh) / 1.5 var(--f-sans);
+  color: var(--terracotta-deep);
+}
+
+.letter-sign span {
+  display: block;
+  font: 400 min(calc(var(--u) * 2.3), 1.4svh) / 1.6 var(--f-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.letter-also {
+  margin: calc(var(--u) * 1) 0 0;
+  font: italic 500 min(calc(var(--u) * 3.4), 1.95svh) / 1.4 var(--f-serif);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-left {
+    transform: rotateY(91deg);
+  }
+  .leaf-right {
+    transform: rotateY(-91deg);
+  }
+  .gate-bloom {
+    opacity: 1;
+  }
+  .gate-scene {
+    opacity: 0.4;
+  }
+}
